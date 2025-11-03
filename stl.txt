@@ -1,0 +1,53 @@
+MISSAO 1
+DB 42
+LOAD @0
+STORE BX
+DIV 2
+MUL 2
+CMP BX
+JZ abre_cofre
+
+falha:
+LOAD 0
+HLT
+
+abre_cofre:
+LOAD 1
+HLT
+MISSAO 2
+LOAD 28
+SUB 25
+JS checa_aquecedor
+LOAD 1
+HLT
+
+checa_aquecedor:
+LOAD 20
+SUB @-6
+JS confortavel
+LOAD -1
+HLT
+
+confortavel:
+LOAD 0
+HLT
+MISSAO 3
+LOAD 7
+STORE CX
+LOAD 0
+STORE BX
+LOAD 1
+
+loop:
+ADD BX
+STORE BX
+SUB BX
+ADD BX
+SUB @-6
+STORE DX
+LOAD @-9
+STORE BX
+DEC CX
+JNZ loop
+
+HLT
