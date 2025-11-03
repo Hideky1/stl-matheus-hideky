@@ -1,0 +1,17 @@
+MISSAO 2
+LOAD 28
+SUB 25
+JS checa_aquecedor
+LOAD 1
+HLT
+
+checa_aquecedor:
+LOAD 20
+SUB @-6
+JS confortavel
+LOAD -1
+HLT
+
+confortavel:
+LOAD 0
+HLT

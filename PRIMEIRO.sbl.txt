@@ -1,0 +1,16 @@
+MISSAO 1
+DB 42
+LOAD @0
+STORE BX
+DIV 2
+MUL 2
+CMP BX
+JZ abre_cofre
+
+falha:
+LOAD 0
+HLT
+
+abre_cofre:
+LOAD 1
+HLT
